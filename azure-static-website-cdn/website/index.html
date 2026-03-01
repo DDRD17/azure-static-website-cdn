@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azure Cloud Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <span class="logo">☁️ AzureDemo</span>
+    <div class="nav-links">
+      <a href="#architecture">Architecture</a>
+      <a href="#stack">Stack</a>
+      <a href="https://github.com" target="_blank">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <span class="badge">Deployed on Azure</span>
+      <h1>Static Website + CDN</h1>
+      <p>Hosted on Azure Blob Storage with Azure CDN for global delivery and HTTPS enforcement. Deployed automatically via GitHub Actions.</p>
+      <div class="hero-buttons">
+        <a href="https://github.com" class="btn-primary">View on GitHub</a>
+        <a href="#architecture" class="btn-secondary">Architecture</a>
+      </div>
+    </div>
+    <div class="hero-graphic">
+      <div class="diagram">
+        <div class="box user">👤 User</div>
+        <div class="arrow">→</div>
+        <div class="box cdn">Azure CDN</div>
+        <div class="arrow">→</div>
+        <div class="box storage">Blob Storage</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="stack" class="section">
+    <h2>Tech Stack</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🗄️</div>
+        <h3>Azure Blob Storage</h3>
+        <p>Static website hosting with index/error document configuration</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Azure CDN</h3>
+        <p>Global edge network with HTTPS enforcement and 7-day caching rules</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔧</div>
+        <h3>Terraform</h3>
+        <p>All infrastructure as code — repeatable, version-controlled deployments</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <h3>GitHub Actions</h3>
+        <p>Push-to-deploy CI/CD pipeline with CDN cache purge on deploy</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture" class="section alt">
+    <h2>Architecture</h2>
+    <div class="arch-steps">
+      <div class="step"><span>1</span><p>Developer pushes to <code>main</code> branch</p></div>
+      <div class="step"><span>2</span><p>GitHub Actions uploads website files to Azure Blob Storage</p></div>
+      <div class="step"><span>3</span><p>CDN cache is purged so users get the latest version</p></div>
+      <div class="step"><span>4</span><p>HTTP requests are automatically redirected to HTTPS at the CDN edge</p></div>
+      <div class="step"><span>5</span><p>Content served from the nearest CDN PoP worldwide</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built with Azure + Terraform + GitHub Actions · <a href="https://github.com">View Source</a></p>
+  </footer>
+</body>
+</html>
